@@ -1,0 +1,28 @@
+# CirclePay
+
+Pay the people who reply to you on X. Give an agent an `@handle`, a circle size and a pool. It ranks the top engagers, splits the pool by rank, checks each recipient's PayBox wallet, and returns a shareable card. It never sends money without your confirmation.
+
+**Works with Grok, Claude, ChatGPT and Grok Bot.** Open [CirclePay](https://circlepay.site) to launch one with the prompt filled in.
+
+## Run it in any agent
+
+Paste this, with your own values:
+
+```
+Run CirclePay for @yourhandle (5 people, $100 pool). Follow https://github.com/erthxn/CirclePay/blob/main/SPEC.md
+```
+
+| Input | |
+|---|---|
+| `@handle` | Required |
+| `people` | `1–10`, default `5` |
+| `pool_usd` | Optional, `$1–$10,000`, split by rank to the cent |
+
+## What you get
+
+1. Top engagers from the last 7 days, ranked.
+2. A weighted split that sums exactly to your pool.
+3. A PayBox check on every wallet; unconnected ones are flagged, never paid.
+4. A 1080×1080 SVG card, identical across agents.
+
+Everything is defined in [SPEC.md](SPEC.md).
