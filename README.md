@@ -26,3 +26,7 @@ Run CirclePay for @yourhandle (5 people, $100 pool). Follow https://github.com/e
 4. A 1080×1080 SVG card, identical across agents.
 
 Everything is defined in [SPEC.md](SPEC.md).
+
+---
+
+Built by [Majek Ay](https://x.com/erthxn).
