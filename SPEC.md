@@ -62,7 +62,7 @@ Example: pool `$20`, scores `10, 6, 4` → `$7.61, $6.70, $5.69`.
 
 ## 4. Card
 
-Always return the card as one self-contained SVG (inline code block or file) after the table. Use the final amounts. Embed each avatar as a base64 `data:image/jpeg` URI (use the 400×400 X avatar); fall back to its URL. Every card includes the centered `CirclePay.site` footer specified below.
+Always return the card as one self-contained SVG (inline code block or file) after the table. Use the final amounts. Embed each avatar as a base64 `data:image/jpeg` URI (use the 400×400 X avatar); fall back to its URL. Every card includes the bottom-right `CirclePay.site` footer specified below.
 
 **Canvas:** 1080×1080, `viewBox="0 0 1080 1080"`, card clip `rx="76"`. Pure vector. No filters, blur, glow or shadows. Spokes `#fff` at 70% opacity; avatar ring `#fff`; avatar backing `#1a1236`.
 
@@ -91,17 +91,17 @@ Always return the card as one self-contained SVG (inline code block or file) aft
 - N = 1: recipient `@handle` 32px / 600 at `x=814`, line top 244 (left-aligned); pill under it at `y = 293.2`, height 50.5, amount 30px / 700, padding 24.
 - No `pool_usd`: drop the pills, keep the handles.
 
-**Site footer (required on every card):** Paint `CirclePay.site` once, as the last element inside the card clip, centered at the bottom edge. Exact node:
+**Site footer (required on every card):** Paint `CirclePay.site` once, as the last element inside the card clip, right-aligned in the bottom-right corner, just to the left of the half-cropped snowflake. Exact node:
 
 ```svg
-<text x="540" y="1048" text-anchor="middle" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
+<text x="952" y="1048" text-anchor="end" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
 ```
 
 - The string is exactly `CirclePay.site` (capital C and P). No scheme, no `@`, no extra words.
-- Horizontally centered: `x="540"`, `text-anchor="middle"`. Baseline `y="1048"`, close to the bottom edge and still inside the `rx="76"` clip.
+- Right-aligned: `x="952"`, `text-anchor="end"`. Baseline `y="1048"`, close to the bottom edge and still inside the `rx="76"` clip. The right edge sits cleanly just to the left of the half-cropped bottom-right snowflake (`translate(1040 1040) scale(0.8)`), with breathing room and no overlap.
 - Same crisp sans-serif stack as the rest of the card. 20px, weight 500, slight positive tracking. No filter, blur, shadow, or stroke.
 - Fill is a muted ice tint (`#ECE6FC` at 62% opacity), in the same white/ice family as the spokes and snowflakes, quiet on the dark bottom of the gradient.
-- It must not overlap any `@handle`, amount pill, spoke, avatar, or the bottom-right half-cropped snowflake (`translate(1040 1040)`). Do not move the snowflake or the footer to dodge each other: the short centered string stays well left of that corner. Handles, pills, and spokes stay above the footer band (nothing of them below `y="1024"`).
+- It must not overlap any `@handle`, amount pill, spoke, avatar, or the bottom-right half-cropped snowflake. Do not move the snowflake or the footer to dodge each other. Handles, pills, and spokes stay above the footer band (nothing of them below `y="1024"`).
 
 **Winter decoration (locked, identical on every card):** two faceted gold stars and the official white PayBox cube hanging on strings, two full 6-point white snowflakes, one large 6-point white snowflake half-cropped in the bottom-right corner. Paste this verbatim right after the background rects:
 
@@ -162,7 +162,7 @@ Per card:
     <rect width="1080" height="1080" fill="url(#wash)"/>
     <!-- winter decoration snippet -->
     <!-- spokes, then each recipient: avatar (clipPath + backing circle + image + ring), labels; centre avatar and label last -->
-    <text x="540" y="1048" text-anchor="middle" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
+    <text x="952" y="1048" text-anchor="end" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
   </g>
 </svg>
 ```
