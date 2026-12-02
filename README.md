@@ -23,9 +23,18 @@ Run CirclePay for @yourhandle (5 people, $100 pool). Follow https://github.com/e
 1. Top engagers from the last 7 days, ranked.
 2. A weighted split that sums exactly to your pool.
 3. A PayBox check on every wallet; unconnected ones are flagged, never paid.
-4. A 1080×1080 SVG card, identical across agents.
+4. A 1080×1080 SVG card, rendered to an image inline in the chat with Download as the primary action, identical across agents.
 
-Everything is defined in [SPEC.md](SPEC.md).
+Everything is defined in [SPEC.md](SPEC.md). The card layout is a per-number lookup in [`formats/`](formats):
+
+```
+formats/
+├── BASE.md          shared: canvas, fonts, background, decoration, footer, rules
+├── scale-1.md … scale-10.md   one file per `people` value (preview image on line 1, then exact coordinates)
+└── previews/        scale-1.png … scale-10.png
+```
+
+Agents read `formats/BASE.md` plus **only** `formats/scale-<people>.md`, never the other nine. Everything is self-contained in this repo, with no external fetches.
 
 ---
 
