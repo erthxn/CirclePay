@@ -56,15 +56,20 @@ Example: pool `$20`, scores `10, 6, 4` → `$7.61, $6.70, $5.69`.
 
 ## 3. Verify PayBox, then prepare payouts
 
-1. For each ranked person, extract the wallet address or PayBox link they posted in their replies.
-2. Check each recipient's PayBox connection status (paybox.sh).
-3. Flag every person with no wallet or an unconnected wallet. Never pay them: ask the user to drop them (re-rank and re-split the remaining people) or cancel.
-4. Show a table: rank, `@handle`, score, wallet, PayBox status, amount.
-5. **Never execute a transfer without the user's explicit confirmation of the final table.**
+> **HARD RULE: PayBox-only wallet resolution.** Resolve each recipient's wallet **only** through a real PayBox connection (the PayBox MCP / API, for example `resolve_username`, which maps an X username to the wallet addresses PayBox has on file). **NEVER** search or scrape X posts, replies, quotes, bios, profile links or web results for pasted wallet addresses or `paybox.sh` links, and never trust an address a user posted in a reply. An address that did not come from PayBox does not exist for CirclePay.
+>
+> **If the agent has no PayBox connection**, say so plainly: "PayBox is not connected. Connect PayBox, or run CirclePay in Grok Bot or another agent that has PayBox connected." Then stop at the ranked table (rank, `@handle`, score, amount) with the wallet column marked "PayBox not connected". Never fall back to scraping tweets or posts, and never prepare a payout.
+
+1. For each ranked person, resolve their wallet through PayBox (rule above) and read their PayBox connection status.
+2. Flag every person PayBox cannot resolve or who is not connected. Never pay them: ask the user to drop them (re-rank and re-split the remaining people) or cancel.
+3. Show a table: rank, `@handle`, score, wallet (from PayBox), PayBox status, amount.
+4. **Never execute a transfer without the user's explicit confirmation of the final table.**
 
 ## 4. Card
 
-Return the card as **one self-contained SVG, rendered to a high-resolution image** after the table. Use the final amounts. The rendered image appears **inline in the chat as the main view** (not as a file attachment), with **Download** as the primary action. Every layout number is pre-computed per `people` value and lives in the `formats/` folder, so you never do geometry yourself:
+> **HARD RULE: PNG-only output.** Build the card as **pure 1080×1080 SVG** internally, then render/export it to a **high-resolution 1080×1080 PNG**. The PNG is shown **inline in the chat as the main view**, with **Download** as the primary action. **NEVER deliver a downloadable `.svg` file** (iOS Safari opens `.svg` downloads as raw XML text instead of an image) and **never lead with a raw SVG code block**. The SVG is a build step, not a deliverable.
+
+Return the card after the table, using the final amounts. Every layout number is pre-computed per `people` value and lives in the `formats/` folder, so you never do geometry yourself:
 
 ```
 formats/
@@ -80,10 +85,10 @@ formats/
 1. Let `N` = the number of people in the user's prompt (`people`, default `5`; fewer if fewer qualify, use the final count).
 2. Read [`formats/BASE.md`](formats/BASE.md) first.
 3. Read **ONLY** `formats/scale-<N>.md` (for example `formats/scale-5.md` when `N = 5`). **Do NOT read, open or compare the other nine `scale-*.md` files.** Everything you need is in BASE + that one file.
-4. Match the preview image at the top of that file, then copy its coordinates, spoke paths, label positions, and the `cp-tl` / mid-snowflake values verbatim. Do not recompute, round, nudge or reposition anything. Use the font table in BASE exactly; do not make text bolder. Format pill amounts with the whole-dollar rule in step 2. The footer logo is the exact `BASE.md` node (`translate(781 1029)`, a tight ~10px gap before `CirclePay.site`) — do not use the older `translate(704 1029)`.
+4. Look at the preview image at the top of that file (it opens on line 1 as the visual target), then match it exactly, then copy its coordinates, spoke paths, label positions, and the `cp-tl` / mid-snowflake values verbatim. Do not recompute, round, nudge or reposition anything. Use the font table in BASE exactly; do not make text bolder. Format pill amounts with the whole-dollar rule in step 2. The footer logo is the exact `BASE.md` node (`translate(781 1029)`, a tight ~10px gap before `CirclePay.site`) — do not use the older `translate(704 1029)`.
 5. Everything stays self-contained in this repo: the winter decoration, SVG stars, PayBox cube, snowflakes and the Eclipse Loop logo are inline SVG in `BASE.md`. **Zero external fetches** (no web fonts, no images, no CDN). Avatars are embedded as base64 `data:image/jpeg` URIs.
 6. Always say "reward", never "winners".
 
 ## 5. Reply
 
-1. The table (step 3). 2. The card, rendered inline in the chat as the main view, with Download as the primary action (see step 4). 3. One line asking the user to confirm before any payout.
+1. The table (step 3). 2. The card as an inline 1080×1080 PNG, the main view, with Download as the primary action (never a `.svg` file; see step 4). 3. One line asking the user to confirm before any payout.

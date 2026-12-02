@@ -6,9 +6,11 @@ Always say **reward** (never "winners") in any text on or around the card.
 
 ## 1. Output
 
-The card is **one self-contained SVG** (vector code), rendered to a high-resolution image. SVG is the highest-quality, scalable format and can be deployed straight onto a website. In chat the **rendered image appears inline as the main view** (not as a file attachment), with **Download** as the primary action. Offer the SVG code as a secondary download.
+> **HARD RULE: PNG-only output.** The card is built as **one self-contained pure 1080×1080 SVG**, then rendered/exported to a **high-resolution 1080×1080 PNG**. The PNG is shown **inline in chat as the main view**, with **Download** as the primary action. **NEVER deliver a downloadable `.svg` file** (iOS Safari opens `.svg` downloads as raw XML text instead of an image) and **never lead with a raw SVG code block**. The SVG is only the build step; the user only ever receives the PNG.
 
 Self-contained means **zero external fetches**: no web fonts, no external images, no CDN, no remote SVG. All decoration (gold stars, PayBox cube, snowflakes) and the Eclipse Loop logo are inline SVG, pasted verbatim from §4 and §5 of this file. Avatars are embedded as base64 `data:image/jpeg` URIs.
+
+> **HARD RULE: PayBox-only wallet resolution.** Wallets come only from a real PayBox connection (PayBox MCP / API, e.g. `resolve_username`). Never search or scrape X posts, replies, bios or web results for wallet addresses or `paybox.sh` links. No PayBox connected: say so and tell the user to connect PayBox (or use Grok Bot / an agent with PayBox). See `SPEC.md` §3.
 
 ## 2. Canvas, grid and locking
 
@@ -165,9 +167,9 @@ Pill + handle node (N ≥ 2):
 <text x="{cx}" y="{amount_baseline}" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-0.52" fill="#111116" text-anchor="middle">{$amount}</text>
 ```
 
-## 11. Text-only template skeleton (no image): read this first
+## 11. Text-only template skeleton (code only, no avatars): read this first
 
-Confirm the layout, assets and positioning against this skeleton **before** rendering. It has no avatar images; the layer order is fixed: `bg` → `wash` → winter decoration → spokes → recipients → centre → footer.
+Confirm the layout, assets and positioning against this skeleton **before** rendering. This skeleton is code only (no avatar images). The visual target is the preview image that opens line 1 of your `scale-<N>.md`; check the skeleton against that image and its coordinates. The layer order is fixed: `bg` → `wash` → winter decoration → spokes → recipients → centre → footer.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" fill="none" role="img" aria-label="CirclePay: N people">
