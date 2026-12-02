@@ -60,7 +60,7 @@ Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-se
 - Recipient above the centre (`cy < centre_cy − 40`): stack is pill on top, `@handle` under it, ending 12px above the avatar. Otherwise: `@handle` 12px below the avatar, pill 10px under it. Handle line height 26.4.
 - Pill: height 42.6, `rx` 21.3, `fill="#fff"` (N = 1: height 50.5, `rx` 25.25). Amount text centred in the pill, baseline = pill top + height/2 + 0.364·font-size.
 - **Pill width** `w = 40 + Σ(char width) − 0.5 × len(amount)`, where char width = `10.5` for `1`, `7` for `.` or `,`, otherwise `16` (digits and `$`). N = 1: `w = (that) × 30/26 + 8`. Pill `x = cx − w/2` (N = 1: `x = 814`).
-- Amounts always sum to `pool_usd` to the cent and show as `$1,234.50`.
+- Amounts always sum to `pool_usd` to the cent. **Whole-dollar format:** drop `.00` on exact whole-dollar amounts (`$10,000` not `$10,000.00`, `$50` not `$50.00`, `$100` not `$100.00`). Keep two decimal places whenever cents are non-zero (`$12.38`, `$1,601.48`, `$7.61`). Use a thousands comma (`$1,234.50`). Same format in the table, the pills, and the confirmation line.
 - No `pool_usd`: drop the pills, keep the handles.
 - Handles, pills and spokes stay above the footer band: nothing of them below `y = 1024`.
 
@@ -80,7 +80,7 @@ N = 1–5 use the hand-measured values in their own files (not this formula).
 
 ## 8. Winter decoration (locked, identical on every card, self-contained)
 
-Two faceted gold stars and the official white PayBox cube hanging on strings, two full 6-point white snowflakes, one large 6-point white snowflake half-cropped in the bottom-right corner. Paste verbatim right after the background rects. Only two things vary per card, both stated in the `scale-<N>.md`: the mid snowflake `translate(x y)` (the `translate(386 54)` below) and, for N = 4 only, the `cp-tl` group transform.
+Two faceted gold stars and the official white PayBox cube hanging on strings, two full 6-point white snowflakes, one large 6-point white snowflake half-cropped in the bottom-right corner. Paste verbatim right after the background rects. Only two things vary per card, both stated in the `scale-<N>.md`: the mid snowflake `translate(x y)` (the `translate(386 54)` below) and, for some N, the `cp-tl` group transform.
 
 ```svg
 <defs>
@@ -121,7 +121,16 @@ Two faceted gold stars and the official white PayBox cube hanging on strings, tw
 <use href="#cp-sf" transform="translate(1040 1040) scale(0.8)" stroke="rgba(255,255,255,0.9)" stroke-width="3.125"/>
 ```
 
-Defaults for the mid snowflake `translate(x y)`: N = 1–2 → `434 64`; N = 3 → `396 58`; N ≥ 5 → `386 54`; N = 4 → `386 54` plus `cp-tl` group `transform="translate(0 -40) scale(0.85)"`.
+Defaults for the mid snowflake `translate(x y)`: N = 1–2 → `434 64`; N = 3 → `396 58`; N = 4 and N ≥ 5 → `386 54`.
+
+`cp-tl` group `transform` (do not invent others):
+
+| N | `transform` | Why |
+|---|---|---|
+| 1, 2, 3, 5, 7 | `translate(0 0)` | default |
+| 4 | `translate(0 -40) scale(0.85)` | clears the high top labels |
+| 6, 8, 9, 10 | `translate(0 -20) scale(0.88)` | clears the hero snowflake (`translate(348 128) scale(0.54)`) from the upper-left amount pill, including a `$10,000`-wide pill. N = 7 does not need this — its upper-left pill sits lower. |
+
 
 ## 9. Site footer (required on every card)
 
@@ -129,10 +138,11 @@ Paint the white Eclipse Loop logo and `CirclePay.site` once, as the **last eleme
 
 ```svg
 <text x="952" y="1048" text-anchor="end" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
-<g transform="translate(704 1029) scale(0.465) translate(-6.75 -5.85)" fill="#fff" fill-opacity="0.92" fill-rule="evenodd"><path d="M6.75 31.65A25.8 25.8 0 1 0 58.35 31.65A25.8 25.8 0 1 0 6.75 31.65ZM26.316 28.505A12.15 12.15 0 1 0 50.616 28.505A12.15 12.15 0 1 0 26.316 28.505Z"/></g>
+<g transform="translate(781 1029) scale(0.465) translate(-6.75 -5.85)" fill="#fff" fill-opacity="0.92" fill-rule="evenodd"><path d="M6.75 31.65A25.8 25.8 0 1 0 58.35 31.65A25.8 25.8 0 1 0 6.75 31.65ZM26.316 28.505A12.15 12.15 0 1 0 50.616 28.505A12.15 12.15 0 1 0 26.316 28.505Z"/></g>
 ```
 
 - The string is exactly `CirclePay.site` (capital C and P). No scheme, no `@`, no extra words.
+- The logo `translate(781 1029)` places the 24×24 Eclipse Loop so its right edge sits at `x=805`, ~10px left of `CirclePay.site` (the text is `text-anchor="end"` at `x=952`, Inter 20px / 500 / `letter-spacing="0.6"`, and begins at ≈815). Do not use the older `translate(704 1029)` value — that left an oversized gap.
 - The logo is the monochrome ring-with-an-offset-hole mark (outer circle r 25.8 at 32.55,31.65; inner circle r 12.15 at 38.466,28.505; `fill-rule="evenodd"`), plain white (`#fff` at 92%). Never colored, tinted, gradient-filled, outlined, glowing or shadowed; never replaced with another mark.
 - No filter, blur, shadow or stroke on either node. It must not overlap any handle, pill, spoke, avatar, or the bottom-right snowflake. Do not move the snowflake or the footer to dodge each other.
 

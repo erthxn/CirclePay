@@ -47,10 +47,12 @@ def split_cents(scores, pool):               # scores ranked high -> low
         guard += 1
     for i in range(total - sum(raw)):        # leftover cents, one each, from rank #1 down
         raw[i % n] += 1
-    return raw                               # cents; show as $1,234.50
+    return raw                               # cents; format as dollars (see below)
 ```
 
 Example: pool `$20`, scores `10, 6, 4` → `$7.61, $6.70, $5.69`.
+
+**Amount format (table, pills, confirmation line):** drop `.00` on exact whole-dollar amounts (`$10,000` not `$10,000.00`, `$50` not `$50.00`, `$100` not `$100.00`). Keep two decimal places whenever cents are non-zero (`$12.38`, `$1,601.48`, `$7.61`). Use a thousands comma (`$1,234.50`).
 
 ## 3. Verify PayBox, then prepare payouts
 
@@ -78,7 +80,7 @@ formats/
 1. Let `N` = the number of people in the user's prompt (`people`, default `5`; fewer if fewer qualify, use the final count).
 2. Read [`formats/BASE.md`](formats/BASE.md) first.
 3. Read **ONLY** `formats/scale-<N>.md` (for example `formats/scale-5.md` when `N = 5`). **Do NOT read, open or compare the other nine `scale-*.md` files.** Everything you need is in BASE + that one file.
-4. Match the preview image at the top of that file, then copy its coordinates, spoke paths and label positions verbatim. Do not recompute, round, nudge or reposition anything. Use the font table in BASE exactly; do not make text bolder.
+4. Match the preview image at the top of that file, then copy its coordinates, spoke paths, label positions, and the `cp-tl` / mid-snowflake values verbatim. Do not recompute, round, nudge or reposition anything. Use the font table in BASE exactly; do not make text bolder. Format pill amounts with the whole-dollar rule in step 2. The footer logo is the exact `BASE.md` node (`translate(781 1029)`, a tight ~10px gap before `CirclePay.site`) — do not use the older `translate(704 1029)`.
 5. Everything stays self-contained in this repo: the winter decoration, SVG stars, PayBox cube, snowflakes and the Eclipse Loop logo are inline SVG in `BASE.md`. **Zero external fetches** (no web fonts, no images, no CDN). Avatars are embedded as base64 `data:image/jpeg` URIs.
 6. Always say "reward", never "winners".
 

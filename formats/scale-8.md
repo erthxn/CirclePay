@@ -69,7 +69,7 @@ Recipient avatar: border `5.5`, ring `stroke-width=5.5`.
 ## Winter decoration for this card
 
 - Mid snowflake: `<use href="#cp-sf" transform="translate(386 54) scale(0.32)" stroke="rgba(236,230,252,0.88)" stroke-width="5.625"/>`
-- `cp-tl` group: `<g class="cp-tl" transform="translate(0 0)">` (unchanged).
+- `cp-tl` group: `<g class="cp-tl" transform="translate(0 -20) scale(0.88)">` (instead of `translate(0 0)`), so the hero snowflake clears the upper-left amount pill, including a $10,000-wide pill.
 - Everything else in the decoration and the footer is verbatim from [`BASE.md`](./BASE.md).
 
 Layer order: `bg` → `wash` → winter decoration → spokes → recipients → centre → footer.
