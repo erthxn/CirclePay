@@ -62,7 +62,7 @@ Example: pool `$20`, scores `10, 6, 4` → `$7.61, $6.70, $5.69`.
 
 ## 4. Card
 
-Always return the card as one self-contained SVG (inline code block or file) after the table. Use the final amounts. Embed each avatar as a base64 `data:image/jpeg` URI (use the 400×400 X avatar); fall back to its URL. Every card includes the bottom-right `CirclePay.site` footer specified below.
+Always return the card as one self-contained SVG (inline code block or file) after the table. Use the final amounts. Embed each avatar as a base64 `data:image/jpeg` URI (use the 400×400 X avatar); fall back to its URL. Every card includes the bottom-right footer specified below: the white Eclipse Loop logo followed by `CirclePay.site`.
 
 **Canvas:** 1080×1080, `viewBox="0 0 1080 1080"`, card clip `rx="76"`. Pure vector. No filters, blur, glow or shadows. Spokes `#fff` at 70% opacity; avatar ring `#fff`; avatar backing `#1a1236`.
 
@@ -91,14 +91,16 @@ Always return the card as one self-contained SVG (inline code block or file) aft
 - N = 1: recipient `@handle` 32px / 600 at `x=814`, line top 244 (left-aligned); pill under it at `y = 293.2`, height 50.5, amount 30px / 700, padding 24.
 - No `pool_usd`: drop the pills, keep the handles.
 
-**Site footer (required on every card):** Paint `CirclePay.site` once, as the last element inside the card clip, right-aligned in the bottom-right corner, just to the left of the half-cropped snowflake. Exact node:
+**Site footer (required on every card):** Paint the white Eclipse Loop logo and `CirclePay.site` once, as the last elements inside the card clip, right-aligned in the bottom-right corner, just to the left of the half-cropped snowflake. The logo sits immediately to the left of the text (about 10px gap), vertically centred on the text's cap height. Exact nodes:
 
 ```svg
 <text x="952" y="1048" text-anchor="end" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
+<g transform="translate(704 1029) scale(0.465) translate(-6.75 -5.85)" fill="#fff" fill-opacity="0.92" fill-rule="evenodd"><path d="M6.75 31.65A25.8 25.8 0 1 0 58.35 31.65A25.8 25.8 0 1 0 6.75 31.65ZM26.316 28.505A12.15 12.15 0 1 0 50.616 28.505A12.15 12.15 0 1 0 26.316 28.505Z"/></g>
 ```
 
 - The string is exactly `CirclePay.site` (capital C and P). No scheme, no `@`, no extra words.
 - Right-aligned: `x="952"`, `text-anchor="end"`. Baseline `y="1048"`, close to the bottom edge and still inside the `rx="76"` clip. The right edge sits cleanly just to the left of the half-cropped bottom-right snowflake (`translate(1040 1040) scale(0.8)`), with breathing room and no overlap.
+- **Eclipse Loop logo (required, white only):** the logo is the monochrome ring-with-an-offset-hole mark (outer circle r 25.8 at 32.55,31.65 and inner circle r 12.15 at 38.466,28.505, `fill-rule="evenodd"`). Paint it exactly as the node above: 24×24px, `x` ≈ 704–728, `y` ≈ 1029–1053, immediately left of `CirclePay.site`, plain white (`#fff` at 92% opacity) on the purple card. Never colored, tinted, gradient-filled, outlined, glowing or shadowed; never replaced with another mark. If the text renders wider than expected, shift the logo left so a ~10px gap remains; keep the logo and text on one baseline row. It must not touch the text, the snowflake, or any handle, pill, spoke, or avatar.
 - Same crisp sans-serif stack as the rest of the card. 20px, weight 500, slight positive tracking. No filter, blur, shadow, or stroke.
 - Fill is a muted ice tint (`#ECE6FC` at 62% opacity), in the same white/ice family as the spokes and snowflakes, quiet on the dark bottom of the gradient.
 - It must not overlap any `@handle`, amount pill, spoke, avatar, or the bottom-right half-cropped snowflake. Do not move the snowflake or the footer to dodge each other. Handles, pills, and spokes stay above the footer band (nothing of them below `y="1024"`).
@@ -163,6 +165,7 @@ Per card:
     <!-- winter decoration snippet -->
     <!-- spokes, then each recipient: avatar (clipPath + backing circle + image + ring), labels; centre avatar and label last -->
     <text x="952" y="1048" text-anchor="end" fill="rgba(236,230,252,0.62)" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="0.6">CirclePay.site</text>
+    <g transform="translate(704 1029) scale(0.465) translate(-6.75 -5.85)" fill="#fff" fill-opacity="0.92" fill-rule="evenodd"><path d="M6.75 31.65A25.8 25.8 0 1 0 58.35 31.65A25.8 25.8 0 1 0 6.75 31.65ZM26.316 28.505A12.15 12.15 0 1 0 50.616 28.505A12.15 12.15 0 1 0 26.316 28.505Z"/></g>
   </g>
 </svg>
 ```
