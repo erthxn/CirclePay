@@ -2,6 +2,22 @@
 
 The single source of truth. Every agent (Grok, Claude, ChatGPT, Grok Bot) follows it exactly so the output is identical.
 
+## Agent rules (read first)
+
+Do this before anything else. The launcher prompt is only a handle, a people count, an optional pool, and a link to this file — every other rule lives here.
+
+1. Read this file, then [`formats/BASE.md`](formats/BASE.md), then **ONLY** `formats/scale-<N>.md` for the requested `N` (`1–10`, default `5`). Fetch the raw files at:
+   - `https://raw.githubusercontent.com/erthxn/CirclePay/main/SPEC.md`
+   - `https://raw.githubusercontent.com/erthxn/CirclePay/main/formats/BASE.md`
+   - `https://raw.githubusercontent.com/erthxn/CirclePay/main/formats/scale-<N>.md` (for example `…/formats/scale-5.md` when `N = 5`)
+   **Never read, open or compare the other nine `scale-*.md` files.**
+2. **ALWAYS render and show the 1080×1080 PNG card inline first**, even if PayBox isn't connected. Never skip the card. Minimal text: the card, a short table, one line. No scoring essays.
+3. **Fonts:** Inter only; weight **500** footer, **600** recipient `@handles`, **700** owner `@handle` and amount pills; never bolder.
+4. **Whole dollars drop `.00`** (`$50`, not `$50.00`). Keep two decimals when cents are non-zero.
+5. **Wallets ONLY via a real PayBox connection.** Never scrape posts, replies or bios. If PayBox isn't connected, still show the card and add only: `PayBox isn't connected, so no payouts can be sent yet.`
+6. Build the card as a 1080×1080 SVG from this repo's inline assets only (zero external fetches; X avatars as base64), render it to a PNG, and show that PNG inline with Download as the main action. Never offer a `.svg` file.
+7. Say "reward", never "winners". Send nothing until the owner confirms.
+
 ## Inputs
 
 | Input | Rule |

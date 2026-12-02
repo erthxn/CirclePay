@@ -9,7 +9,8 @@ Pay the people who reply to you on X. Give an agent an `@handle`, a circle size 
 Paste this, with your own values:
 
 ```
-Run CirclePay for @yourhandle (5 people, $100 pool). Follow https://github.com/erthxn/CirclePay/blob/main/SPEC.md
+Run CirclePay for @yourhandle, 5 people, $100 pool (weighted split).
+Follow https://raw.githubusercontent.com/erthxn/CirclePay/main/SPEC.md exactly.
 ```
 
 | Input | |
