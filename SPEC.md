@@ -58,18 +58,20 @@ Example: pool `$20`, scores `10, 6, 4` → `$7.61, $6.70, $5.69`.
 
 > **HARD RULE: PayBox-only wallet resolution.** Resolve each recipient's wallet **only** through a real PayBox connection (the PayBox MCP / API, for example `resolve_username`, which maps an X username to the wallet addresses PayBox has on file). **NEVER** search or scrape X posts, replies, quotes, bios, profile links or web results for pasted wallet addresses or `paybox.sh` links, and never trust an address a user posted in a reply. An address that did not come from PayBox does not exist for CirclePay.
 >
-> **If the agent has no PayBox connection**, say so plainly: "PayBox is not connected. Connect PayBox, or run CirclePay in Grok Bot or another agent that has PayBox connected." Then stop at the ranked table (rank, `@handle`, score, amount) with the wallet column marked "PayBox not connected". Never fall back to scraping tweets or posts, and never prepare a payout.
+> **ALWAYS render the 1080×1080 PNG card**, even when PayBox is not connected. Never skip the graphic. If PayBox is not connected: still build and show the full PNG card first, never scrape posts, replies or bios for wallets, and add only this short line below the card: `PayBox isn't connected, so no payouts can be sent yet.` Only the payout is skipped — **never the card**.
+>
+> **Minimal text, graphics first.** Lead with the rendered PNG. Follow it with a compact table and one short line. No scoring essays, no methodology paragraphs, no filler text.
 
-1. For each ranked person, resolve their wallet through PayBox (rule above) and read their PayBox connection status.
+1. For each ranked person, resolve their wallet through PayBox (rule above) and read their PayBox connection status. If PayBox is not connected, skip this step and still render the card (rule above).
 2. Flag every person PayBox cannot resolve or who is not connected. Never pay them: ask the user to drop them (re-rank and re-split the remaining people) or cancel.
-3. Show a table: rank, `@handle`, score, wallet (from PayBox), PayBox status, amount.
+3. After the card: a compact table of rank, `@handle`, score, wallet (from PayBox), PayBox status, amount. If PayBox is not connected, omit the wallet column.
 4. **Never execute a transfer without the user's explicit confirmation of the final table.**
 
 ## 4. Card
 
 > **HARD RULE: PNG-only output.** Build the card as **pure 1080×1080 SVG** internally, then render/export it to a **high-resolution 1080×1080 PNG**. The PNG is shown **inline in the chat as the main view**, with **Download** as the primary action. **NEVER deliver a downloadable `.svg` file** (iOS Safari opens `.svg` downloads as raw XML text instead of an image) and **never lead with a raw SVG code block**. The SVG is a build step, not a deliverable.
 
-Return the card after the table, using the final amounts. Every layout number is pre-computed per `people` value and lives in the `formats/` folder, so you never do geometry yourself:
+**ALWAYS return the card**, using the final amounts (or ranks only, if there is no pool), even when PayBox is not connected. Never skip it. Every layout number is pre-computed per `people` value and lives in the `formats/` folder, so you never do geometry yourself:
 
 ```
 formats/
@@ -91,4 +93,6 @@ formats/
 
 ## 5. Reply
 
-1. The table (step 3). 2. The card as an inline 1080×1080 PNG, the main view, with Download as the primary action (never a `.svg` file; see step 4). 3. One line asking the user to confirm before any payout.
+1. **The card first**: the inline 1080×1080 PNG, the main view, with Download as the primary action (never a `.svg` file; see step 4). Always include it, even if PayBox is not connected.
+2. A compact table (no essays).
+3. One short line: either ask the user to confirm before any payout, or, if PayBox is not connected, exactly `PayBox isn't connected, so no payouts can be sent yet.`

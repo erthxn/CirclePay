@@ -10,7 +10,11 @@ Always say **reward** (never "winners") in any text on or around the card.
 
 Self-contained means **zero external fetches**: no web fonts, no external images, no CDN, no remote SVG. All decoration (gold stars, PayBox cube, snowflakes) and the Eclipse Loop logo are inline SVG, pasted verbatim from §4 and §5 of this file. Avatars are embedded as base64 `data:image/jpeg` URIs.
 
-> **HARD RULE: PayBox-only wallet resolution.** Wallets come only from a real PayBox connection (PayBox MCP / API, e.g. `resolve_username`). Never search or scrape X posts, replies, bios or web results for wallet addresses or `paybox.sh` links. No PayBox connected: say so and tell the user to connect PayBox (or use Grok Bot / an agent with PayBox). See `SPEC.md` §3.
+> **HARD RULE: PayBox-only wallet resolution.** Wallets come only from a real PayBox connection (PayBox MCP / API, e.g. `resolve_username`). Never search or scrape X posts, replies, bios or web results for wallet addresses or `paybox.sh` links. See `SPEC.md` §3.
+>
+> **ALWAYS render the 1080×1080 PNG card**, even when PayBox is not connected. Never skip the graphic. If PayBox is not connected, still show the full PNG card first and add only this short line below it: `PayBox isn't connected, so no payouts can be sent yet.` Only the payout is skipped — never the card.
+>
+> **Minimal text, graphics first.** Lead with the rendered PNG, then a compact table, then one short line. No scoring essays, no methodology paragraphs, no filler text.
 
 ## 2. Canvas, grid and locking
 

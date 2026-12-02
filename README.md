@@ -23,7 +23,7 @@ Run CirclePay for @yourhandle (5 people, $100 pool). Follow https://github.com/e
 1. Top engagers from the last 7 days, ranked.
 2. A weighted split that sums exactly to your pool.
 3. A PayBox check on every wallet; unconnected ones are flagged, never paid.
-4. A 1080×1080 card built as SVG and delivered as an inline PNG with Download as the primary action (never a `.svg` file), identical across agents.
+4. A 1080×1080 card built as SVG and delivered as an inline PNG **first** (always, even if PayBox is not connected), with Download as the primary action (never a `.svg` file), identical across agents. Keep text to a compact table and one short line.
 
 Everything is defined in [SPEC.md](SPEC.md). The card layout is a per-number lookup in [`formats/`](formats):
 
