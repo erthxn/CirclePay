@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CirclePay: What is PayBox</title>
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F0; --surface:#FFFFFF; --ink:#111111; --ink-2:#6E6E73; --ink-3:#8E8E93;
+  --line:rgba(0,0,0,.07); --line-2:rgba(0,0,0,.14);
+  --font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#F7F5F0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{flex-shrink:0;height:64px;display:flex;align-items:center;padding:0 28px;max-width:1120px;width:100%;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.02em}
+.brand svg{width:22px;height:22px;display:block}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:48px 28px 32px}
+h1{font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.03em}
+.lead,.steps{margin-top:16px;color:var(--ink-2);font-size:16px;line-height:1.5}
+.lead+.lead{margin-top:12px}
+.steps{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.back{display:inline-block;margin-top:28px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.back:hover{text-decoration:underline;text-underline-offset:2px}
+.ext{color:var(--ink);text-underline-offset:2px}
+.foot{width:100%;max-width:1120px;margin:0 auto;padding:28px 28px 40px}
+.foot-in{max-width:640px;margin:0 auto;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.foot-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 14px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.foot-line a{color:var(--ink);text-underline-offset:2px}
+.foot-line a:hover{text-decoration:underline}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
+.foot-links a{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);text-decoration:none}
+.foot-links a[aria-current="page"]{color:var(--ink)}
+.foot-links a:hover{color:var(--ink)}
+@media (max-width:560px){
+  .top{height:56px;padding:0 20px}
+  main{padding:36px 20px 24px}
+  h1{font-size:28px}
+  .foot{padding:24px 20px 36px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="CirclePay"><svg viewBox="0 0 64 64" fill="#111" fill-rule="evenodd" aria-hidden="true"><path d="M 6.75,31.65 A 25.8 25.8 0 1 0 58.35,31.65 A 25.8 25.8 0 1 0 6.75,31.65 Z M 26.316,28.505 A 12.15 12.15 0 1 0 50.616,28.505 A 12.15 12.15 0 1 0 26.316,28.505 Z"/></svg>CirclePay</a>
+</header>
+<main>
+  <h1>What is PayBox</h1>
+  <p class="lead">PayBox is a non-custodial wallet. Your AI can pay from it only after you approve.</p>
+  <p class="lead"><a class="ext" href="https://paybox.sh" target="_blank" rel="noopener noreferrer">paybox.sh</a></p>
+  <a class="back" href="/">Back</a>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">
+      <span>Built by <a href="https://x.com/erthxn" target="_blank" rel="noopener noreferrer">@erthxn</a></span>
+      <span>Not affiliated with <a href="https://x.com/PayBox" target="_blank" rel="noopener noreferrer">PayBox</a> or <a href="https://x.com/moonpay" target="_blank" rel="noopener noreferrer">MoonPay</a></span>
+    </p>
+    <nav class="foot-links" aria-label="About CirclePay">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/paybox/" aria-current="page">What is PayBox</a>
+      <a href="/connect/">How to connect</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
