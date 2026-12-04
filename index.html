@@ -171,7 +171,6 @@ h1{font-size:clamp(40px,6.2vw,60px);line-height:1.04;font-weight:600;letter-spac
 .sheet-opt:active{background:var(--fill)}
 .sheet-opt .name{font-size:15px;font-weight:500;letter-spacing:-.015em}
 .sheet-opt .arrow{margin-left:auto;flex:none;width:14px;height:14px;color:var(--ink-3)}
-.sheet-note{margin-top:10px;font-size:12px;line-height:1.45;color:var(--ink-3)}
 .copy-wallet{margin-top:16px;width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:-.01em}
 .copy-wallet:hover{background:#E8E6E0}
 .copy-wallet.copied{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -819,11 +818,10 @@ h1{font-size:clamp(40px,6.2vw,60px);line-height:1.04;font-weight:600;letter-spac
   <p class="sheet-lead">Ask an assistant to tip @erthxn on PayBox.</p>
   <div class="sheet-list">
     <a class="sheet-opt" id="tip-claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><span class="name">Claude</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5.5 4.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="sheet-opt" id="tip-grokbot" href="https://x.ai" target="_blank" rel="noopener noreferrer"><span class="name">Grok Bot</span><span class="pill">Tipme</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5.5 4.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sheet-opt" id="tip-grokbot" href="https://x.ai/bot/YnDSb7lmQLb7uFZZ2JTe3" target="_blank" rel="noopener noreferrer"><span class="name">TipMe on Grok Bot</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5.5 4.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="sheet-opt" id="tip-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="name">ChatGPT</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5.5 4.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="sheet-opt" id="tip-grok" href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="name">Grok</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5.5 4.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-  <p class="sheet-note">Grok Bot opens x.ai. Tipme has no public link that can prefill a message.</p>
   <button type="button" class="copy-wallet" id="copy-wallet">Copy wallet</button>
   <p class="wallet-line" id="wallet-line">LumoDdfEEye319AoyccJFJXxEKd5U4L2vzdtxiEy5hW</p>
 </dialog>
@@ -843,7 +841,6 @@ h1{font-size:clamp(40px,6.2vw,60px);line-height:1.04;font-weight:600;letter-spac
   document.getElementById('tip-claude').href='https://claude.ai/new?q='+q;
   document.getElementById('tip-chatgpt').href='https://chatgpt.com/?q='+q;
   document.getElementById('tip-grok').href='https://grok.com/?q='+q;
-  document.getElementById('tip-grokbot').href='https://x.ai';
   function openSheet(){ if(sheet.showModal) sheet.showModal(); else sheet.setAttribute('open',''); }
   function closeSheet(){ if(sheet.close) sheet.close(); else sheet.removeAttribute('open'); }
   openBtn.addEventListener('click', openSheet);
