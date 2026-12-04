@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /run/
+Disallow: /spec.md
+Disallow: /formats/
+
+Sitemap: https://circlepay.site/sitemap.xml

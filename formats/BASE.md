@@ -12,7 +12,7 @@ Self-contained means **zero external fetches**: no web fonts, no external images
 
 > **HARD RULE: PayBox-only wallet resolution.** Wallets come only from a real PayBox connection (PayBox MCP / API, e.g. `resolve_username`). Never search or scrape X posts, replies, bios or web results for wallet addresses or `paybox.sh` links. See `SPEC.md` §3.
 >
-> **ALWAYS render the 1080×1080 PNG card**, even when PayBox is not connected. Never skip the graphic. If PayBox is not connected, still show the full PNG card first and add only this short line below it: `PayBox isn't connected, so no payouts can be sent yet.` Only the payout is skipped — never the card.
+> **ALWAYS render the 1080×1080 PNG card**, even when PayBox is not connected. Never skip the graphic. If PayBox is not connected, still show the full PNG card first and add only this short line below it: `PayBox isn't connected, so no payouts can be sent yet.` Only the payout is skipped, never the card.
 >
 > **Minimal text, graphics first.** Lead with the rendered PNG, then a compact table, then one short line. No scoring essays, no methodology paragraphs, no filler text.
 
@@ -51,11 +51,11 @@ Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-se
 
 | Role | font-size | font-weight | letter-spacing | fill | text-anchor |
 |---|---|---|---|---|---|
-| Centre `@handle` (N = 2–10) | 32 | 700 | -0.64 | `#fff` | `middle` |
+| Centre `@handle` (N = 2-10) | 32 | 700 | -0.64 | `#fff` | `middle` |
 | Centre `@handle` (N = 1 only) | 40 | 700 | -0.8 | `#fff` | `middle` |
-| Recipient `@handle` (N = 2–10) | 24 | 600 | -0.36 | `#fff` | `middle` |
+| Recipient `@handle` (N = 2-10) | 24 | 600 | -0.36 | `#fff` | `middle` |
 | Recipient `@handle` (N = 1 only) | 32 | 600 | -0.48 | `#fff` | `start` |
-| Amount in pill (N = 2–10) | 26 | 700 | -0.52 | `#111116` | `middle` |
+| Amount in pill (N = 2-10) | 26 | 700 | -0.52 | `#111116` | `middle` |
 | Amount in pill (N = 1 only) | 30 | 700 | -0.6 | `#111116` | `middle` |
 | Footer `CirclePay.site` | 20 | 500 | 0.6 | `rgba(236,230,252,0.62)` | `end` |
 
@@ -74,15 +74,15 @@ Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-se
 
 Quadratic curve `M centre Q ctrl recipient`, stroke `#fff`, `stroke-opacity="0.7"`, `stroke-width="10"`, `stroke-linecap="round"`, `fill="none"`, drawn **under** the avatars. `ctrl = midpoint + (cos(θ+90°), sin(θ+90°))·off`, `θ = atan2(Δy, Δx)` centre→recipient, `off = 44`; for a recipient lower than `centre_y + 80`, `off = 58`, negated if the recipient is right of the centre; for N ≥ 6, if a lower spoke crosses the centre label box, raise `off` by 14 until it clears. N = 1 has no spoke. **The finished `M … Q …` path for every recipient is already given in each `scale-<N>.md`. Use it as written; do not recompute.**
 
-## 7. Ring formula reference (N = 6–10)
+## 7. Ring formula reference (N = 6-10)
 
-The per-number files for N = 6–10 already contain the results. Reference only:
+The per-number files for N = 6-10 already contain the results. Reference only:
 
 - Centre `(560, 570)`, outer `r = 80`, border 6.
 - Ring radius `320`: recipient `k` (0 … N−1) at `(560 + 320·cos a_k, 570 + 320·sin a_k)`, `a_k = a0 + 360·k/N`, `a0 = −90°` if N odd, `−90° + 180°/N` if N even. Rank 1 is `k = 0`, clockwise.
 - Recipient outer `r` = 60, 56, 53, 50, 48 for N = 6, 7, 8, 9, 10; border 5.5.
 
-N = 1–5 use the hand-measured values in their own files (not this formula).
+N = 1-5 use the hand-measured values in their own files (not this formula).
 
 ## 8. Winter decoration (locked, identical on every card, self-contained)
 
@@ -127,7 +127,7 @@ Two faceted gold stars and the official white PayBox cube hanging on strings, tw
 <use href="#cp-sf" transform="translate(1040 1040) scale(0.8)" stroke="rgba(255,255,255,0.9)" stroke-width="3.125"/>
 ```
 
-Defaults for the mid snowflake `translate(x y)`: N = 1–2 → `434 64`; N = 3 → `396 58`; N = 4 and N ≥ 5 → `386 54`.
+Defaults for the mid snowflake `translate(x y)`: N = 1-2 → `434 64`; N = 3 → `396 58`; N = 4 and N ≥ 5 → `386 54`.
 
 `cp-tl` group `transform` (do not invent others):
 
@@ -135,7 +135,7 @@ Defaults for the mid snowflake `translate(x y)`: N = 1–2 → `434 64`; N = 3 �
 |---|---|---|
 | 1, 2, 3, 5, 7 | `translate(0 0)` | default |
 | 4 | `translate(0 -40) scale(0.85)` | clears the high top labels |
-| 6, 8, 9, 10 | `translate(0 -20) scale(0.88)` | clears the hero snowflake (`translate(348 128) scale(0.54)`) from the upper-left amount pill, including a `$10,000`-wide pill. N = 7 does not need this — its upper-left pill sits lower. |
+| 6, 8, 9, 10 | `translate(0 -20) scale(0.88)` | clears the hero snowflake (`translate(348 128) scale(0.54)`) from the upper-left amount pill, including a `$10,000`-wide pill. N = 7 does not need this: its upper-left pill sits lower. |
 
 
 ## 9. Site footer (required on every card)
@@ -148,7 +148,7 @@ Paint the white Eclipse Loop logo and `CirclePay.site` once, as the **last eleme
 ```
 
 - The string is exactly `CirclePay.site` (capital C and P). No scheme, no `@`, no extra words.
-- The logo `translate(781 1029)` places the 24×24 Eclipse Loop so its right edge sits at `x=805`, ~10px left of `CirclePay.site` (the text is `text-anchor="end"` at `x=952`, Inter 20px / 500 / `letter-spacing="0.6"`, and begins at ≈815). Do not use the older `translate(704 1029)` value — that left an oversized gap.
+- The logo `translate(781 1029)` places the 24×24 Eclipse Loop so its right edge sits at `x=805`, ~10px left of `CirclePay.site` (the text is `text-anchor="end"` at `x=952`, Inter 20px / 500 / `letter-spacing="0.6"`, and begins at ≈815). Do not use the older `translate(704 1029)` value: that left an oversized gap.
 - The logo is the monochrome ring-with-an-offset-hole mark (outer circle r 25.8 at 32.55,31.65; inner circle r 12.15 at 38.466,28.505; `fill-rule="evenodd"`), plain white (`#fff` at 92%). Never colored, tinted, gradient-filled, outlined, glowing or shadowed; never replaced with another mark.
 - No filter, blur, shadow or stroke on either node. It must not overlap any handle, pill, spoke, avatar, or the bottom-right snowflake. Do not move the snowflake or the footer to dodge each other.
 

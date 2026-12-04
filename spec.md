@@ -1,17 +1,19 @@
+This is an unlisted agent-only instruction spec for CirclePay.
+
 # CirclePay Spec
 
 The single source of truth. Every agent (Grok, Claude, ChatGPT, Grok Bot) follows it exactly so the output is identical.
 
 ## Agent rules (read first)
 
-Do this before anything else. The launcher prompt is only a handle, a people count, an optional pool, and a link to this file — every other rule lives here.
+Do this before anything else. The launcher prompt is only a handle, a people count, an optional pool, and a link to this file: every other rule lives here.
 
-1. Read this file, then [`formats/BASE.md`](formats/BASE.md), then **ONLY** `formats/scale-<N>.md` for the requested `N` (`1–10`, default `5`). Fetch the raw files at:
-   - `https://raw.githubusercontent.com/erthxn/CirclePay/main/SPEC.md`
-   - `https://raw.githubusercontent.com/erthxn/CirclePay/main/formats/BASE.md`
-   - `https://raw.githubusercontent.com/erthxn/CirclePay/main/formats/scale-<N>.md` (for example `…/formats/scale-5.md` when `N = 5`)
+1. Read this file, then [`formats/BASE.md`](formats/BASE.md), then **ONLY** `formats/scale-<N>.md` for the requested `N` (`1-10`, default `5`). Fetch the raw files at:
+   - `https://circlepay.site/spec.md`
+   - `https://circlepay.site/formats/BASE.md`
+   - `https://circlepay.site/formats/scale-<N>.md` (for example `https://circlepay.site/formats/scale-5.md` when `N = 5`)
    **Never read, open or compare the other nine `scale-*.md` files.**
-2. **ALWAYS render and show the 1080×1080 PNG card inline first**, even if PayBox isn't connected. Never skip the card. Minimal text: the card, a short table, one line. No scoring essays.
+2. **ALWAYS render and show the 1080×1080 PNG card inline first**, even if PayBox isn't connected. Never skip the card. Minimal text: the card, a short table, one line. Never show scores, reply counts, mentions or engagement detail. No scoring essays.
 3. **Fonts:** Inter only; weight **500** footer, **600** recipient `@handles`, **700** owner `@handle` and amount pills; never bolder.
 4. **Whole dollars drop `.00`** (`$50`, not `$50.00`). Keep two decimals when cents are non-zero.
 5. **Wallets ONLY via a real PayBox connection.** Never scrape posts, replies or bios. If PayBox isn't connected, still show the card and add only: `PayBox isn't connected, so no payouts can be sent yet.`
@@ -22,9 +24,9 @@ Do this before anything else. The launcher prompt is only a handle, a people cou
 
 | Input | Rule |
 |---|---|
-| `@handle` | Required. The X account whose replies get paid (1–15 chars: `A–Z a–z 0–9 _`). Called the **owner**. |
-| `people` | Integer `1–10`. Default `5`. |
-| `pool_usd` | Optional, `$1–$10,000`. If omitted: rank only, no amounts, no payouts. |
+| `@handle` | Required. The X account whose replies get paid (1-15 chars: `A-Z a-z 0-9 _`). Called the **owner**. |
+| `people` | Integer `1-10`. Default `5`. |
+| `pool_usd` | Optional, `$1-$10,000`. If omitted: rank only, no amounts, no payouts. |
 
 ## 1. Rank (last 7 days of public X data)
 
@@ -74,13 +76,13 @@ Example: pool `$20`, scores `10, 6, 4` → `$7.61, $6.70, $5.69`.
 
 > **HARD RULE: PayBox-only wallet resolution.** Resolve each recipient's wallet **only** through a real PayBox connection (the PayBox MCP / API, for example `resolve_username`, which maps an X username to the wallet addresses PayBox has on file). **NEVER** search or scrape X posts, replies, quotes, bios, profile links or web results for pasted wallet addresses or `paybox.sh` links, and never trust an address a user posted in a reply. An address that did not come from PayBox does not exist for CirclePay.
 >
-> **ALWAYS render the 1080×1080 PNG card**, even when PayBox is not connected. Never skip the graphic. If PayBox is not connected: still build and show the full PNG card first, never scrape posts, replies or bios for wallets, and add only this short line below the card: `PayBox isn't connected, so no payouts can be sent yet.` Only the payout is skipped — **never the card**.
+> **ALWAYS render the 1080×1080 PNG card**, even when PayBox is not connected. Never skip the graphic. If PayBox is not connected: still build and show the full PNG card first, never scrape posts, replies or bios for wallets, and add only this short line below the card: `PayBox isn't connected, so no payouts can be sent yet.` Only the payout is skipped, **never the card**.
 >
 > **Minimal text, graphics first.** Lead with the rendered PNG. Follow it with a compact table and one short line. No scoring essays, no methodology paragraphs, no filler text.
 
 1. For each ranked person, resolve their wallet through PayBox (rule above) and read their PayBox connection status. If PayBox is not connected, skip this step and still render the card (rule above).
 2. Flag every person PayBox cannot resolve or who is not connected. Never pay them: ask the user to drop them (re-rank and re-split the remaining people) or cancel.
-3. After the card: a compact table of rank, `@handle`, score, wallet (from PayBox), PayBox status, amount. If PayBox is not connected, omit the wallet column.
+3. After the card: a compact table of rank, `@handle`, wallet (from PayBox), PayBox status, amount. If PayBox is not connected, omit the wallet column. Do not show scores, reply counts, mentions or engagement detail.
 4. **Never execute a transfer without the user's explicit confirmation of the final table.**
 
 ## 4. Card
@@ -103,12 +105,12 @@ formats/
 1. Let `N` = the number of people in the user's prompt (`people`, default `5`; fewer if fewer qualify, use the final count).
 2. Read [`formats/BASE.md`](formats/BASE.md) first.
 3. Read **ONLY** `formats/scale-<N>.md` (for example `formats/scale-5.md` when `N = 5`). **Do NOT read, open or compare the other nine `scale-*.md` files.** Everything you need is in BASE + that one file.
-4. Look at the preview image at the top of that file (it opens on line 1 as the visual target), then match it exactly, then copy its coordinates, spoke paths, label positions, and the `cp-tl` / mid-snowflake values verbatim. Do not recompute, round, nudge or reposition anything. Use the font table in BASE exactly; do not make text bolder. Format pill amounts with the whole-dollar rule in step 2. The footer logo is the exact `BASE.md` node (`translate(781 1029)`, a tight ~10px gap before `CirclePay.site`) — do not use the older `translate(704 1029)`.
+4. Look at the preview image at the top of that file (it opens on line 1 as the visual target), then match it exactly, then copy its coordinates, spoke paths, label positions, and the `cp-tl` / mid-snowflake values verbatim. Do not recompute, round, nudge or reposition anything. Use the font table in BASE exactly; do not make text bolder. Format pill amounts with the whole-dollar rule in step 2. The footer logo is the exact `BASE.md` node (`translate(781 1029)`, a tight ~10px gap before `CirclePay.site`): do not use the older `translate(704 1029)`.
 5. Everything stays self-contained in this repo: the winter decoration, SVG stars, PayBox cube, snowflakes and the Eclipse Loop logo are inline SVG in `BASE.md`. **Zero external fetches** (no web fonts, no images, no CDN). Avatars are embedded as base64 `data:image/jpeg` URIs.
 6. Always say "reward", never "winners".
 
 ## 5. Reply
 
 1. **The card first**: the inline 1080×1080 PNG, the main view, with Download as the primary action (never a `.svg` file; see step 4). Always include it, even if PayBox is not connected.
-2. A compact table (no essays).
+2. A compact table (no essays, and no scores, reply counts, mentions or engagement detail).
 3. One short line: either ask the user to confirm before any payout, or, if PayBox is not connected, exactly `PayBox isn't connected, so no payouts can be sent yet.`
